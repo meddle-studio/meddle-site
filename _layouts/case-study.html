@@ -68,9 +68,11 @@ classes: page-case-study -bg-white
 </header>
 <section id="the-client" class="cs-section pt-3 pt-lg-5" data-md="skip">
   <div class="container-xxl">
-    <p class="-black py-4 py-md-5 -semiBold" data-aos="fade-in" data-aos-duration="500">{{ page.client }}</p>
     <div class="col-12">
-      <h1 class="-black -medium pt-md-3 mb-4 mb-lg-0" data-aos="fade-in" data-aos-duration="500">{{ page.tagline }}</h1>
+      <h1 class="-black mb-4 mb-lg-0">
+        <span class="cs-title-client d-block py-4 py-md-5 -semiBold" data-aos="fade-in" data-aos-duration="500">{{ page.client }}</span><span class="visually-hidden">: </span>
+        <span class="d-block -medium pt-md-3" data-aos="fade-in" data-aos-duration="500">{{ page.tagline }}</span>
+      </h1>
     </div>
   </div>
 </section>
@@ -78,17 +80,54 @@ classes: page-case-study -bg-white
 <!-- ─── THE OVERVIEW ─── -->
 {% if page.sections.overview %}
 {% assign s = page.sections.overview %}
-<section id="overview" class="cs-section">
+<section id="overview" class="cs-section{% if s.lead %} cs-overview-lead{% endif %}">
   <div class="container-xxl">
     <div class="row g-0">
       <div class="col-12 col-lg-2">
-        <p class="mb-5 mb-lg-4 -grey" data-md="h2" data-aos="fade-in" data-aos-duration="500">Overview</p>
+        <h2 class="cs-label-heading mb-5 mb-lg-4 -grey" data-aos="fade-in" data-aos-duration="500">Overview</h2>
       </div>
       <div class="col-12 col-lg-10 col-xl-8">
         {% if s.heading %}<h2 class="-black -serif font-italic mb-4" data-aos="fade-in" data-aos-duration="500">{{ s.heading }}</h2>{% endif %}
+        {% if s.lead %}<h3 class="cs-lead -black -regular" data-aos="fade-in" data-aos-duration="500">{{ s.lead }}</h3>{% endif %}
         {% if s.body %}<div class="cs-body -black" data-aos="fade-in" data-aos-duration="500">{{ s.body | markdownify }}</div>{% endif %}
+        {% if s.link %}<a href="{{ s.link.url }}" target="_blank" rel="noopener" class="btn btn-meddle -external -dec-none ms-0" data-aos="fade-in" data-aos-duration="500">{{ s.link.text }}</a>{% endif %}
       </div>
-      {% if s.image %}<div class="pt-1 pt-lg-5 mt-4 mt-lg-5" data-aos="fade-in" data-aos-duration="500">{% include cs-image.html image=s.image slug=page.slug %}</div>{% endif %}
+      {% if s.pullquote %}
+      <div class="row g-0 align-items-center mt-md-5">
+        <div class="col-12 col-md-6 cs-pullquote text-center order-md-2 mb-4 mb-md-0 pb-5 pb-md-0" data-aos="fade-in" data-aos-duration="500">
+          <p class="-black h2 -serif font-italic mb-4 px-md-4">“{{ s.pullquote.text }}”</p>
+          {% if s.pullquote.cite %}<cite>— {{ s.pullquote.cite }}</cite>{% endif %}
+        </div>
+        <div class="col-12 col-md-6 cs-image order-md-1" data-aos="fade-in" data-aos-duration="500">
+          {% if s.image %}{% include cs-image.html image=s.image slug=page.slug %}{% endif %}
+        </div>
+      </div>
+      {% elsif s.image %}<div class="pt-1 pt-lg-5 mt-4 mt-lg-5" data-aos="fade-in" data-aos-duration="500">{% include cs-image.html image=s.image slug=page.slug %}</div>{% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ─── AT A GLANCE ─── -->
+{% if page.glance %}
+{% assign g = page.glance %}
+<section id="at-a-glance" class="cs-section">
+  <div class="container-xxl">
+    <div class="row g-0">
+      <div class="col-12 col-lg-2">
+        <h2 class="cs-label-heading mb-5 mb-lg-4 -grey" data-aos="fade-in" data-aos-duration="500">{{ g.label | default: "At a glance" }}</h2>
+      </div>
+      <div class="col-12 col-lg-10 col-xl-8">
+        <ul class="list-unstyled cs-stats mb-0" data-aos="fade-in" data-aos-duration="500">
+          {% for st in g.stats %}
+          <li class="row g-0">
+            <p class="col-12 col-md-5 cs-stat-value -black mb-2 mb-md-0">{{ st.value }}</p>
+            <p class="col-12 col-md-7 cs-stat-text -text mb-0">{{ st.text }}</p>
+          </li>
+          {% endfor %}
+        </ul>
+        {% if g.note %}<p class="cs-caption mt-3 mb-0">{{ g.note }}</p>{% endif %}
+      </div>
     </div>
   </div>
 </section>
@@ -101,7 +140,7 @@ classes: page-case-study -bg-white
   <div class="container-xxl">
     <div class="row g-0">
       <div class="col-12 col-lg-2">
-        <p class="mb-5 mb-lg-4 -grey" data-md="h2" data-aos="fade-in" data-aos-duration="500">Challenge</p>
+        <h2 class="cs-label-heading mb-5 mb-lg-4 -grey" data-aos="fade-in" data-aos-duration="500">Challenge</h2>
       </div>
       <div class="col-12 col-lg-10 col-xl-8">
         {% if s.heading %}<h2 class="-black -serif font-italic mb-4" data-aos="fade-in" data-aos-duration="500">{{ s.heading }}</h2>{% endif %}
@@ -132,7 +171,7 @@ classes: page-case-study -bg-white
   <div class="container-xxl">
     <div class="row g-0">
       <div class="col-12 col-lg-2">
-        <p class="mb-5 mb-lg-4 -grey" data-md="h2" data-aos="fade-in" data-aos-duration="500">Define</p>
+        <h2 class="cs-label-heading mb-5 mb-lg-4 -grey" data-aos="fade-in" data-aos-duration="500">Define</h2>
       </div>
       <div class="col-12 col-lg-10 col-xl-8">
         {% if s.heading %}<h2 class="-black -serif font-italic mb-4" data-aos="fade-in" data-aos-duration="500">{{ s.heading }}</h2>{% endif %}
@@ -156,6 +195,60 @@ classes: page-case-study -bg-white
 </section>
 {% endif %}
 
+<!-- ─── CHAPTERS ─── -->
+{% for c in page.chapters %}
+<section id="{{ c.id | default: c.label | slugify }}" class="cs-section">
+  <div class="container-xxl">
+    <div class="row g-0">
+      <div class="col-12 col-lg-2">
+        {% if c.label %}{% if c.heading %}<p class="mb-5 mb-lg-4 -grey" data-md="skip" data-aos="fade-in" data-aos-duration="500">{{ c.label }}</p>{% else %}<h2 class="cs-label-heading mb-5 mb-lg-4 -grey" data-aos="fade-in" data-aos-duration="500">{{ c.label }}</h2>{% endif %}{% endif %}
+      </div>
+      <div class="col-12 col-lg-10 col-xl-8">
+        {% if c.heading %}<h2 class="cs-chapter-heading -black -semiBold" data-aos="fade-in" data-aos-duration="500">{{ c.heading }}</h2>{% endif %}
+        {% if c.intro %}<div class="cs-body -black" data-aos="fade-in" data-aos-duration="500">{{ c.intro | markdownify }}</div>{% endif %}
+      </div>
+    </div>
+
+    {% if c.images %}
+    <div class="mt-4 mt-lg-5">
+      {% assign first_img = c.images[0] %}
+      {% include cs-image.html image=first_img slug=page.slug %}
+      {% if c.images.size > 1 %}
+      <div class="row g-3 mt-0">
+        {% for img in c.images offset:1 %}
+        <div class="col-md-6">{% include cs-image.html image=img slug=page.slug %}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% for sub in c.subsections %}
+      {% include cs-subsection.html sub=sub slug=page.slug %}
+    {% endfor %}
+
+    {% if c.points %}
+    <div class="mt-5"><div class="row g-0">
+      <ul class="list-unstyled col-12 col-lg-10 offset-lg-2 row g-0 cs-points mb-0">
+        {% for pt in c.points %}
+        <li class="col-12 col-md-6 cs-point" data-aos="fade-in" data-aos-duration="500">
+          <h3 class="h5 -black -semiBold">{{ pt.label }}</h3>
+          <div class="-text">{{ pt.body | markdownify }}</div>
+        </li>
+        {% endfor %}
+      </ul>
+    </div></div>
+    {% endif %}
+
+    {% if c.outro %}
+    <div class="mt-4"><div class="row g-0">
+      <div class="col-12 col-lg-10 col-xl-8 offset-lg-2 cs-body -black" data-aos="fade-in" data-aos-duration="500">{{ c.outro | markdownify }}</div>
+    </div></div>
+    {% endif %}
+  </div>
+</section>
+{% endfor %}
+
 <!-- ─── THE IDENTITY ─── -->
 {% if page.sections.identity %}
 {% assign s = page.sections.identity %}
@@ -163,7 +256,7 @@ classes: page-case-study -bg-white
   <div class="container-xxl">
     <div class="row g-0">
       <div class="col-12 col-lg-2">
-        <p class="mb-5 mb-lg-4 -grey" data-md="h2" data-aos="fade-in" data-aos-duration="500">Identity</p>
+        <h2 class="cs-label-heading mb-5 mb-lg-4 -grey" data-aos="fade-in" data-aos-duration="500">Identity</h2>
       </div>
       <div class="col-12 col-lg-10 col-xl-8">
         {% if s.intro %}<div class="cs-body -black" data-aos="fade-in" data-aos-duration="500">{{ s.intro | markdownify }}</div>{% endif %}
@@ -174,7 +267,7 @@ classes: page-case-study -bg-white
     <div class="cs-subsection">
       {% if sub.label or sub.subheading or sub.body %}
       <div class="col-12 col-lg-4 offset-lg-2" data-aos="fade-in" data-aos-duration="500">
-        {% if sub.label %}<p class="cs-label mb-2" data-md="h3" data-aos="fade-in" data-aos-duration="500">{{ sub.label }}</p>{% endif %}
+        {% if sub.label %}<h3 class="cs-label-heading cs-label mb-2" data-aos="fade-in" data-aos-duration="500">{{ sub.label }}</h3>{% endif %}
         {% if sub.subheading %}<h3 class="-black -light mb-4" data-aos="fade-in" data-aos-duration="500">{{ sub.subheading }}</h3>{% endif %}
         {% if sub.body %}<div class="-text" data-aos="fade-in" data-aos-duration="500">{{ sub.body | markdownify }}</div>{% endif %}
       </div>
@@ -226,7 +319,7 @@ classes: page-case-study -bg-white
   <div class="container-xxl">
     <div class="row g-0">
       <div class="col-12 col-lg-2">
-        <p class="mb-5 mb-lg-4 -grey" data-md="h2" data-aos="fade-in" data-aos-duration="500">Website</p>
+        <h2 class="cs-label-heading mb-5 mb-lg-4 -grey" data-aos="fade-in" data-aos-duration="500">Website</h2>
       </div>
       <div class="col-12 col-lg-10 col-xl-8">
         {% if s.heading %}<h2 class="-black -serif font-italic mb-4" data-aos="fade-in" data-aos-duration="500">{{ s.heading }}</h2>{% endif %}
@@ -259,7 +352,7 @@ classes: page-case-study -bg-white
   <div class="container-xxl">
     <div class="row g-0">
       <div class="col-12 col-lg-2">
-        <p class="mb-5 mb-lg-4 -grey" data-md="h2" data-aos="fade-in" data-aos-duration="500">Results</p>
+        <h2 class="cs-label-heading mb-5 mb-lg-4 -grey" data-aos="fade-in" data-aos-duration="500">Results</h2>
       </div>
       <div class="col-12 col-lg-10 col-xl-8">
         {% if s.heading %}<h2 class="-black -serif font-italic mb-4" data-aos="fade-in" data-aos-duration="500">{{ s.heading }}</h2>{% endif %}
@@ -331,7 +424,7 @@ classes: page-case-study -bg-white
 <section id="credits" class="cs-section">
   <div class="container-xxl">
     <div class="row g-0 border-none" data-aos="fade-in" data-aos-duration="500">
-      <p class="cs-label -grey d-none d-lg-block col-12 {% if page.recognition %}col-lg-3{% else %}col-lg-6{% endif %} offset-6 mb-2" data-md="h2">{% if page.credits %}Credits{% endif %}</p>
+      <h2 class="cs-label-heading cs-label -grey d-none d-lg-block col-12 {% if page.recognition %}col-lg-3{% else %}col-lg-6{% endif %} offset-6 mb-2">{% if page.credits %}Credits{% endif %}</h2>
       {% if page.recognition %}<p class="cs-label -grey d-none d-lg-block col-12 col-lg-3 mb-2">Recognition</p>{% endif %}
     </div>
     <div class="row g-0">

@@ -4,7 +4,7 @@ permalink: /llms.txt
 ---
 # {{ site.brand }}
 
-> {{ site.brand }} is a founder-led brand and design studio in Orlando, Florida, for industry challengers who are ready to interfere with the status quo. Founder and creative director Matt Bacon, in the creative industry since 2011, leads every engagement across brand strategy, identity, and websites, with the most depth in financial institutions and B2B SaaS. A Brand Sprint delivers a complete visual identity in two weeks for a flat ${{ site.sprintValue }}K. Published work includes MFO Nonprofit Accounting and Armor Bands. Fortune favors the daring.
+> {{ site.brand }} is a founder-led brand and design studio in Orlando, Florida, for industry challengers who are ready to interfere with the status quo. Founder and creative director Matt Bacon, in the creative industry since 2011, leads every engagement across brand strategy, identity, and websites, with the most depth in financial institutions and B2B SaaS. A Brand Sprint delivers a complete visual identity in two weeks for a flat ${{ site.sprintValue }}K. Published work includes PeoplesBank, MFO Nonprofit Accounting, and Armor Bands. Fortune favors the daring.
 
 Meddle merges business strategy with exceptional design to create differentiated brands and digital experiences that drive growth. Before founding it, Matt Bacon was a Creative Director and Head of Branding in fintech. The studio is lean and senior-only, backed by trusted freelance specialists, and works with a few select partners at a time.
 
@@ -40,7 +40,7 @@ Pricing: engagements start at ${{ site.sprintValue }},000. Comprehensive project
 
 **Who will I work with?** Matt Bacon, Meddle's founder and creative director, from the first call to launch, with trusted freelance specialists where the work needs them. There's no hand-off to juniors.
 
-**What industries does Meddle work in?** Industry challengers, with the most depth in financial institutions (community banks, credit unions, and fintech) and B2B SaaS. Published work spans nonprofit accounting (MFO) and healthcare (Armor Bands).
+**What industries does Meddle work in?** Industry challengers, with the most depth in financial institutions (community banks, credit unions, and fintech) and B2B SaaS. Published work spans community banking (PeoplesBank), nonprofit accounting (MFO), and healthcare (Armor Bands).
 
 **Where is Meddle based?** Orlando, Florida.
 

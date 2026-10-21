@@ -1,0 +1,188 @@
+---
+layout: case-study
+title: "PeoplesBank website by Meddle"
+description: "Digital strategy, UX, design system, and website build for PeoplesBank, a century-old mutual savings bank. A case study by Meddle."
+date: 2026-10-21
+aos: true
+lightbox: false
+order: 0
+client: "PeoplesBank"
+tagline: "Mutual by&nbsp;design."
+client_url: "https://www.bankatpeoples.com/"
+
+card_video:
+  placeholder: "PeoplesBank: website loop"
+
+client_description: "Century-old mutual savings bank, shaped by customers and communities rather than shareholders, running on a modern cloud banking core."
+industry: "Financial Services / Community Banking"
+result_summary: "Meddle rebuilt PeoplesBank's 205-page site around the people it serves, with zero automated WCAG 2.1 AA violations across 103 tested pages and one source for every rate and bank detail (measured pre-launch, October 2026)."
+about:
+  - Digital strategy
+  - UX design
+  - Design systems
+  - Website development
+  - Community banking
+  - Web accessibility
+keywords:
+  - community bank website design
+  - mutual bank digital experience
+  - bank website accessibility
+  - WCAG 2.1 AA
+  - banking design system
+  - website migration
+
+services:
+  - Digital strategy
+  - UX
+  - Design system
+  - Website build
+
+sections:
+
+  overview:
+    lead: "A people-first bank deserves a people&#8209;first digital&nbsp;experience."
+    body: |
+      PeoplesBank is a century-old mutual savings bank that also runs on one of the most modern banking cores in the country. As a mutual, its decisions are shaped by customers and communities, rather than shareholders. Our task was to make that difference tangible online, bringing longstanding local roots and modern digital capability into the same&nbsp;experience.
+
+      PeoplesBank's identity is by <a href="https://ctpboston.com/" target="_blank" rel="noopener" class="-link-muted">CTP&nbsp;Boston</a>. We took on the digital strategy, UX, design system, and website&nbsp;build.
+    link:
+      text: "View live site"
+      url: "https://bankatpeoples.com"
+    image:
+      placeholder: "New site: product illustrations and brand motion"
+      ratio: "16x9"
+
+chapters:
+
+  - label: "Challenge"
+    id: "the-challenge"
+    intro: |
+      The legacy site was a 205-page sprawl that had quietly compounded technical debt for years. Core details like rates, officer bios, branch hours, and alerts relied on brittle XML feeds, turning routine updates into a logistical headache. The true cost of that friction surfaced during migration: 296 hand-typed copies of the phone number, routing number, and NMLS ID stranded across static page&nbsp;text.
+
+      The site also felt dated and was organized around the bank's product structure, not around what visitors came to&nbsp;do.
+    subsections:
+      - statement:
+          label: "The idea"
+          text: "The largest US community bank running on a modern cloud core deserves a front door to&nbsp;match."
+        image:
+          placeholder: "The new homepage, in hand"
+          ratio: "16x9"
+
+  - label: "Define"
+    id: "the-strategy"
+    heading: "Start with people. Not&nbsp;products."
+    intro: |
+      We organized key user journeys around what visitors want to accomplish. Mortgage exploration begins with a goal (buying a first home, refinancing, or accessing equity) before asking anyone to learn the bank's product lineup. Supporting resources give first-time buyers more context before they move toward an application.
+
+      That approach gives financial health a practical role in the experience: helping people understand their options, not simply presenting another application button. Business banking follows the same relationship-led direction, with pathways to bankers and experiences for municipalities and&nbsp;nonprofits.
+    images:
+      - placeholder: "Mortgage journey: goal picker open, with first-time buyer resources"
+        ratio: "16x9"
+
+  - label: "Community"
+    heading: "Make the mutual difference&nbsp;visible."
+    intro: |
+      The About experience pairs the bank's heritage with its investment in modern technology. Community content leads to grant applications, corporate responsibility highlights, and nonprofit banking, so visitors can explore the bank's community commitment and act on it.
+
+      The core insight: *community reinvestment belongs in the banking story, not outside it.* The experience ties mutuality to the people, businesses, and places the bank&nbsp;serves.
+    images:
+      - placeholder: "About and community: grant pathways"
+        ratio: "16x9"
+
+  - label: "Website"
+    id: "the-website"
+    heading: "A brand built to&nbsp;work."
+    intro: |
+      We extended CTP Boston's brand identity into digital: a reusable design system of more than 60 components and 17 page templates. Product illustrations, responsive layouts and selective motion bring out the brand's personality. Complex mobile interactions were simplified with low-bandwidth performance and ease of reading in&nbsp;mind.
+
+      Behind the interface, a visual editor and structured content let the bank manage products, people, rates and shared information without rebuilding anything by hand. Officers, FAQs, locations, and products each live in one place and appear wherever they're needed. Lead forms from the bank's CRM paste straight in and render in the site's own design, without loading the vendor script that would otherwise take&nbsp;over.
+    images:
+      - placeholder: "Design system: components and page templates"
+        ratio: "16x9"
+      - placeholder: "Content-only editor"
+        ratio: "5x6"
+      - placeholder: "CRM lead form in the site's design"
+        ratio: "5x6"
+
+  - label: "Trust"
+    heading: "Build trust into the&nbsp;details."
+    intro: |
+      At a bank, trust depends on the everyday mechanics: numbers that agree, hours that are right, and fine print you can&nbsp;find.
+    subsections:
+      - subheading: "One source for every&nbsp;rate."
+        body: |
+          The bank's biggest operational pain was rates, officer bios, location hours and alerts living in several places and drifting apart. Now every rate is entered once, on a single rate sheet in the admin, and every page that shows it reads from that source when the page loads. A visitor going from the checking page to the rates page sees the same number, every time.
+
+          Each change is saved as a revision that can be restored, recorded in an activity log kept for more than a year, and flagged automatically if its effective date goes stale. Even site search never keeps its own copy of a rate.
+        image:
+          placeholder: "Rate sheet in the admin, with revision history"
+          ratio: "16x9"
+      - subheading: "One source for every bank&nbsp;detail."
+        body: |
+          The same principle covers the main phone line, routing number, NMLS ID, and online-banking links. All 296 hand-typed copies now read from a single settings screen, and an automated check blocks the release if a typed copy comes back.
+      - subheading: "A locator that works like the map apps people already&nbsp;use."
+        body: |
+          The custom locator interface brings PeoplesBank's branches and the 55,000-ATM Allpoint network (the basis of the bank's free-ATM promise) into one map, with filtering, current-location search, and directions. On mobile, a draggable list over the map follows familiar mapping conventions.
+
+          Branch details sync daily from the bank's location system, and "open now" is worked out on the visitor's own device from the full hours schedule, so it's always current. If the sync's feed drops a record, the branch is flagged for review and stays on the site.
+        pullquote:
+          text: "It's behaving like an&nbsp;app."
+          cite: "Matthew Wrobel, First Vice President, Marketing Technology, PeoplesBank"
+        image:
+          placeholder: "Mobile locator: filters and the draggable list over the map"
+          ratio: "5x6"
+
+  - label: "Accessibility"
+    heading: "Accessible by&nbsp;default."
+    intro: |
+      We tested 103 pages, including sample news and officer pages, against WCAG 2.1 AA at mobile and desktop widths, and no violations were permitted. Each page was also tabbed through by keyboard, and every stop had to show a visible focus indicator.
+
+      All 309 of those checks pass today. We fixed issues at their source, in the design system, so each fix carried into every&nbsp;page.
+    images:
+      - placeholder: "Focus ring, before and after: 1.00:1 → 9.14:1"
+        ratio: "16x9"
+    points:
+      - label: "Contrast fixed at the source."
+        body: "We tested contrast on the color system itself, before any component was built. Six theme combinations fell short of AA and were fixed there. Today all 144 text and background pairs, across 12 color themes, pass AA."
+      - label: "Focus you can actually see."
+        body: "The brand-blue focus ring originally sat on brand-blue buttons at 1.00:1, so it was invisible. A two-layer ring now measures 9.14:1, and 16.54:1 on dark buttons."
+      - label: "Bold color that still passes."
+        body: "The brand teal was too light for map pins, at 2.1:1 on white. We added a UI-strength teal at 3.7:1, which clears the contrast minimum for icons and shapes without leaving the palette."
+      - label: "Text that respects the reader."
+        body: "All type and spacing scale with the browser's text setting, so a visitor who sets larger text gets a larger site."
+      - label: "Built for keyboards and screen readers."
+        body: "Skip links come first on every page. The mortgage goal picker follows the standard ARIA combobox pattern (arrow keys, Home and End, type-to-select, Escape to close), with a plain native control underneath if scripts don't load. Tabs and accordions generate their own ARIA wiring at runtime, so an editor can't break it by accident."
+      - label: "Motion with an off switch."
+        body: "Every animated moment has a still version for visitors who ask their device to reduce motion."
+      - label: "Images described once, everywhere."
+        body: "Alt text lives on the image itself, so it follows that image to every page. Decorative images are deliberately marked as decorative, so an audit can tell an intentional blank from a missing description."
+    outro: |
+      Zero HTML validation errors across all 103 tested pages and a published accessibility statement round it&nbsp;out.
+
+  - label: "Migration"
+    heading: "Move a 200-page site without losing&nbsp;ground."
+    intro: |
+      We audited all 205 live pages on the legacy site, retired what no longer earned its place, and rebuilt what did on clean, shorter addresses. Every old address that matters is mapped straight to its final destination, never through a chain. Every page in the new sitemap carries valid structured data for search engines, and FAQs are individually marked up so answers can surface directly in search&nbsp;results.
+
+  - id: "the-result"
+    heading: "People first. Down to the last&nbsp;interaction."
+    intro: |
+      A mutual bank's difference shows in how it helps people. PeoplesBank's new front door is as modern as the bank behind it, and open to everyone who walks up to&nbsp;it.
+
+quote:
+  text: "I would go on tour with the website based on what we've seen so&nbsp;far."
+  attribution: "Matthew Wrobel<br>First Vice President, Marketing Technology, PeoplesBank"
+
+thanks: "Thanks to Matthew, Michael, Amy, and the whole PeoplesBank team, and to our partners at CTP Boston and Starmark."
+
+credits:
+  - role: "Digital strategy, UX, design system, and website build"
+    entries:
+      - "Meddle"
+  - role: "Brand identity"
+    entries:
+      - <a href="https://ctpboston.com/" target="_blank" rel="noopener"><u>CTP Boston</u></a>
+  - role: "Hosting and technical operations"
+    entries:
+      - <a href="https://www.starmark.com/" target="_blank" rel="noopener"><u>Starmark</u></a>
+---
