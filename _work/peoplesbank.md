@@ -11,7 +11,10 @@ tagline: "Mutual by&nbsp;design."
 client_url: "https://www.bankatpeoples.com/"
 
 card_video:
-  placeholder: "PeoplesBank: website loop"
+  landscape: /assets/images/work/peoplesbank/peoplesbank-teaser-1080p30.mp4
+  portrait:  /assets/images/work/peoplesbank/peoplesbank-teaser-4x5-1080x1350.mp4
+  poster:    /assets/images/work/peoplesbank/poster-teaser.jpg
+  poster_portrait: /assets/images/work/peoplesbank/poster-teaser-4x5.jpg
 
 client_description: "Century-old mutual savings bank, shaped by customers and communities rather than shareholders, running on a modern cloud banking core."
 industry: "Financial Services / Community Banking"
@@ -37,33 +40,40 @@ services:
   - Design system
   - Website build
 
+hero_video:
+  landscape: /assets/images/work/peoplesbank/peoplesbank-teaser-1080p30.mp4
+  portrait:  /assets/images/work/peoplesbank/peoplesbank-teaser-4x5-1080x1350.mp4
+  poster:    /assets/images/work/peoplesbank/poster-teaser.jpg
+  poster_portrait: /assets/images/work/peoplesbank/poster-teaser-4x5.jpg
+
 sections:
 
   overview:
-    lead: "A people-first bank deserves a people&#8209;first digital&nbsp;experience."
+    lead: "<span class='-semiBold'>A people-first bank deserves a people&#8209;first digital&nbsp;experience.</span>"
     body: |
-      PeoplesBank is a century-old mutual savings bank that also runs on one of the most modern banking cores in the country. As a mutual, its decisions are shaped by customers and communities, rather than shareholders. Our task was to make that difference tangible online, bringing longstanding local roots and modern digital capability into the same&nbsp;experience.
+      PeoplesBank is a century-old mutual savings bank that also runs on one of the most modern banking cores in the country. As a mutual bank, its decisions are shaped by customers and communities, rather than shareholders. Our task was to make that difference tangible online, bringing longstanding local roots and modern digital capability into the same&nbsp;experience.
 
       PeoplesBank's identity is by <a href="https://ctpboston.com/" target="_blank" rel="noopener" class="-link-muted">CTP&nbsp;Boston</a>. We took on the digital strategy, UX, design system, and website&nbsp;build.
     link:
       text: "View live site"
       url: "https://bankatpeoples.com"
     image:
-      placeholder: "New site: product illustrations and brand motion"
-      ratio: "16x9"
+      video: /assets/images/work/peoplesbank/01-peoplesbank-cs.mp4
+      poster: /assets/images/work/peoplesbank/poster-cs.jpg
+      alt: "New PeoplesBank site: product illustrations and brand motion"
 
 chapters:
 
   - label: "Challenge"
     id: "the-challenge"
     intro: |
-      The legacy site was a 205-page sprawl that had quietly compounded technical debt for years. Core details like rates, officer bios, branch hours, and alerts relied on brittle XML feeds, turning routine updates into a logistical headache. The true cost of that friction surfaced during migration: 296 hand-typed copies of the phone number, routing number, and NMLS ID stranded across static page&nbsp;text.
+      The legacy site was a 205-page sprawl that had compounded technical debt for years. Core details like rates, officer bios, branch hours, and alerts relied on brittle XML feeds, and the phone number, routing number, and NMLS ID were hand-typed 296 times across static page text. Routine updates were a logistical headache.
 
-      The site also felt dated and was organized around the bank's product structure, not around what visitors came to&nbsp;do.
+      The even bigger problem was what visitors saw. The site felt dated, and it was organized around the bank’s product structure, not around what people came to&nbsp;do.
     subsections:
       - statement:
           label: "The idea"
-          text: "The largest US community bank running on a modern cloud core deserves a front door to&nbsp;match."
+          text: "<em>The largest US community bank running on a modern cloud core deserves a front door to&nbsp;match.</em>"
         image:
           placeholder: "The new homepage, in hand"
           ratio: "16x9"
@@ -95,7 +105,7 @@ chapters:
     intro: |
       We extended CTP Boston's brand identity into digital: a reusable design system of more than 60 components and 17 page templates. Product illustrations, responsive layouts and selective motion bring out the brand's personality. Complex mobile interactions were simplified with low-bandwidth performance and ease of reading in&nbsp;mind.
 
-      Behind the interface, a visual editor and structured content let the bank manage products, people, rates and shared information without rebuilding anything by hand. Officers, FAQs, locations, and products each live in one place and appear wherever they're needed. Lead forms from the bank's CRM paste straight in and render in the site's own design, without loading the vendor script that would otherwise take&nbsp;over.
+      Behind the interface, a visual editor and structured content let the bank manage products, people, rates and shared information without rebuilding anything by hand. Officers, FAQs, locations, and products each live in one place and can be queried and printed wherever they're needed. Lead forms from the bank's CRM paste straight in and render in the site's own design, without loading the vendor script defaults that would otherwise take&nbsp;over.
     images:
       - placeholder: "Design system: components and page templates"
         ratio: "16x9"
@@ -113,7 +123,7 @@ chapters:
         body: |
           The bank's biggest operational pain was rates, officer bios, location hours and alerts living in several places and drifting apart. Now every rate is entered once, on a single rate sheet in the admin, and every page that shows it reads from that source when the page loads. A visitor going from the checking page to the rates page sees the same number, every time.
 
-          Each change is saved as a revision that can be restored, recorded in an activity log kept for more than a year, and flagged automatically if its effective date goes stale. Even site search never keeps its own copy of a rate.
+          Each change is saved as a revision that can be restored, recorded in an activity log for routine compliance audits, and flagged automatically if its effective date goes stale.
         image:
           placeholder: "Rate sheet in the admin, with revision history"
           ratio: "16x9"
@@ -162,7 +172,7 @@ chapters:
   - label: "Migration"
     heading: "Move a 200-page site without losing&nbsp;ground."
     intro: |
-      We audited all 205 live pages on the legacy site, retired what no longer earned its place, and rebuilt what did on clean, shorter addresses. Every old address that matters is mapped straight to its final destination, never through a chain. Every page in the new sitemap carries valid structured data for search engines, and FAQs are individually marked up so answers can surface directly in search&nbsp;results.
+      We audited all 205 live pages on the legacy site, cut the ones that had outlived their purpose, and rebuilt the rest on clean, shorter, and more intuative URL paths. Old URLs redirect to the closest new page, including those for pages we retired, so existing links, bookmarks, and search rankings carry over. Every page in the new sitemap carries valid structured data, and each FAQ is marked up individually so answers can surface directly in search&nbsp;results.
 
   - id: "the-result"
     heading: "People first. Down to the last&nbsp;interaction."

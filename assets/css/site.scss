@@ -80,14 +80,14 @@ $font-tertiary: 'Libre Baskerville';
 .-drkText    {color: rgba($white,.8) !important;}
 .-ltText     {color: rgba($grey, 1) !important;}
 .-muted      {color: rgba($grey, 0.5);}
-.-lt-grey       {color: var(--lt-grey) !important;}
+.-lt-grey    {color: var(--lt-grey) !important;}
 .-grey       {color: var(--grey) !important;}
 
 .-bg-black   {background-color: var(--black) !important;}
 .-bg-white   {background-color: var(--white) !important;color:var(--black);}
 .-bg-green   {background-color: var(--green) !important;}
 .-bg-purple  {background-color: var(--purple)!important;}
-.-bg-lt-grey    {background-color: var(--lt-grey) !important;color:var(--black);}
+.-bg-lt-grey {background-color: var(--lt-grey) !important;color:var(--black);}
 .-bg-grey    {background-color: var(--grey)  !important;}
 .-font       {font-family: $font !important;}
 .-font-secondary, .-mono {font-family: $font-secondary !important;}
