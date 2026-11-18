@@ -257,11 +257,58 @@ document.addEventListener('DOMContentLoaded', () => {
     setTheme(activeTheme);
 });
 
+// ─── Autoplay videos: respect reduced motion, pause when off screen ───
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+const isOnScreen = (el) => {
+    const r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < window.innerHeight;
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    const videos = [...document.querySelectorAll('video[autoplay]')];
+    if (!videos.length) return;
+
+    const tryPlay = (video) => {
+        if (reduceMotion.matches) return;
+        const p = video.play();
+        if (p) p.catch(() => {});
+    };
+
+    // Reduced motion on load: cancel autoplay and reset to the poster (or first frame)
+    if (reduceMotion.matches) {
+        videos.forEach(video => {
+            video.pause();
+            video.removeAttribute('autoplay');
+            video.preload = video.poster ? 'none' : 'metadata';
+            video.load();
+        });
+    }
+
+    // Setting changed while the page is open: pause or resume what's on screen
+    reduceMotion.addEventListener('change', () => {
+        videos.forEach(video => {
+            if (reduceMotion.matches) video.pause();
+            else if (isOnScreen(video)) tryPlay(video);
+        });
+    });
+
+    // Only play videos while they're in the viewport
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+            if (isIntersecting) tryPlay(target);
+            else target.pause();
+        });
+    });
+    videos.forEach(video => observer.observe(video));
+});
+
 document.addEventListener('DOMContentLoaded', () => {
     const heroVideo = document.querySelector('header video.object-fit-cover');
 
     if (heroVideo) {
         const startVideo = () => {
+            if (reduceMotion.matches || !isOnScreen(heroVideo)) return;
             heroVideo.muted = true;
             heroVideo.play().then(() => {
                 heroVideo.style.opacity = '1';
