@@ -1325,6 +1325,22 @@ ul.no-good li::before {
     border-color: rgba($white, 0.08);
   }
 
+  // ── Media width options (img.width in front matter) ──
+  .layout-main { overflow-x: clip; } // keep full-bleed media from causing horizontal scroll
+  .cs-figure--measure {
+    @media (min-width: 992px) {
+      width: calc(10 / 12 * 100%);
+      margin-left: calc(2 / 12 * 100%);
+    }
+    @media (min-width: 1200px) {
+      width: calc(8 / 12 * 100%);
+    }
+  }
+  .cs-figure--full {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+
   // ── Figure caption ──
   .cs-caption {
     font-family: $font-secondary;
