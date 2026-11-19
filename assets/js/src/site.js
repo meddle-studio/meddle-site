@@ -261,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const isOnScreen = (el) => {
-    const r = el.getBoundingClientRect();
+    const r = (el.closest('.cs-hero-media') || el).getBoundingClientRect();
     return r.bottom > 0 && r.top < window.innerHeight;
 };
 
@@ -294,13 +294,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Only play videos while they're in the viewport
+    // A fixed-position video (e.g. case study hero) is always "in" the viewport,
+    // so observe its clipping wrapper instead.
+    const observeTarget = (video) => video.closest('.cs-hero-media') || video;
+    const videoFor = new Map(videos.map(video => [observeTarget(video), video]));
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(({ target, isIntersecting }) => {
-            if (isIntersecting) tryPlay(target);
-            else target.pause();
+            const video = videoFor.get(target);
+            if (isIntersecting) tryPlay(video);
+            else video.pause();
         });
     });
-    videos.forEach(video => observer.observe(video));
+    videoFor.forEach((_, target) => observer.observe(target));
 });
 
 document.addEventListener('DOMContentLoaded', () => {

@@ -1226,6 +1226,24 @@ ul.no-good li::before {
     @supports (height: 100svh) { height: 100svh; }
   }
 
+  // ── Hero "under content" effect ──
+  // The media wrapper clips to the hero's box; the video inside is fixed to the viewport.
+  // As you scroll, the hero box (and its clip) moves up while the video stays still,
+  // so the following content appears to slide up over the video.
+  // clip-path (unlike transform) doesn't become a containing block for fixed children.
+  .cs-hero-media {
+    clip-path: inset(0);
+    > video,
+    > .cs-video-placeholder {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      @supports (height: 100lvh) { height: 100lvh; } // large viewport: no jump when mobile toolbars collapse
+    }
+  }
+
   // ── Case study nav scroll behaviour ──
   #cs-logo,
   #cs-nav {
