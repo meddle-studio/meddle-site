@@ -1,8 +1,14 @@
 {% assign img = include.image %}
 {% assign slug = include.slug %}
 {% assign wide = include.wide %}
+{% comment %}
+  Optional img.width for standalone media slots (not grid cells):
+    measure — aligns with the text column on desktop
+    full    — runs edge to edge of the viewport
+  Omit for the default container width.
+{% endcomment %}
 {% if img %}
-<figure class="cs-figure mb-0" data-aos="fade-in" data-aos-duration="500">
+<figure class="cs-figure mb-0{% if img.width == 'measure' %} cs-figure--measure{% elsif img.width == 'full' %} cs-figure--full{% endif %}" data-aos="fade-in" data-aos-duration="500">
   {% if img.video %}
   <video autoplay muted loop playsinline webkit-playsinline preload="auto"
          class="w-100 d-block"
@@ -16,7 +22,9 @@
   <div class="ratio ratio-{{ img.ratio | default: '16x9' }}"><div class="cs-img"><span class="cs-img-label">{{ img.placeholder }}</span></div></div>
   {% endif %}
   {% if img.caption %}
-    {% if wide %}
+    {% if img.width == 'full' %}
+    <figcaption class="cs-caption container-xxl mt-2">{{ img.caption }}</figcaption>
+    {% elsif wide %}
     <figcaption class="cs-caption container-fluid px-md-4 mt-2">{{ img.caption }}</figcaption>
     {% else %}
     <figcaption class="cs-caption mt-2">{{ img.caption }}</figcaption>

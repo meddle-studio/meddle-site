@@ -61,6 +61,7 @@ sections:
       video: /assets/images/work/peoplesbank/01-peoplesbank-cs.mp4
       poster: /assets/images/work/peoplesbank/poster-cs.jpg
       alt: "New PeoplesBank site: product illustrations and brand motion"
+      width: measure
 
 chapters:
 
