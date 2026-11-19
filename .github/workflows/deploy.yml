@@ -24,6 +24,14 @@ jobs:
           key: jekyll-${{ hashFiles('_config.yml', 'Gemfile.lock') }}
           restore-keys: jekyll-
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Build JS
+        run: npm ci && npm run js:build
+
       - name: Build
         run: bundle exec jekyll build --future
 
