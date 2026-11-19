@@ -6,10 +6,13 @@ classes: page-case-study -bg-white
 <!-- ─── FULL-SCREEN HERO ─── -->
 <header class="cs-hero position-relative -bg-black" data-md="skip">
 
+  <!-- Media layer: clipped to the hero box, with the video fixed to the viewport inside it,
+       so the video stays put and the content below slides up over it -->
+  <div class="cs-hero-media position-absolute top-0 start-0 w-100 h-100">
   <!-- Video (landscape + portrait sources) -->
   {% if page.hero_video.landscape or page.hero_video.portrait %}
   <video autoplay muted loop playsinline webkit-playsinline preload="auto" crossorigin="anonymous"
-         class="position-absolute top-0 start-0 bottom-0 end-0 w-100 h-100 object-fit-cover"
+         class="object-fit-cover"
          {% if page.hero_video.poster %}poster="{{ page.hero_video.poster }}"{% endif %}
          aria-label="{{ page.title }}"
          title="{{ page.title }}">
@@ -24,10 +27,11 @@ classes: page-case-study -bg-white
   </video>
   {% else %}
   <!-- Placeholder until video assets are added -->
-  <div class="position-absolute top-0 start-0 bottom-0 end-0 w-100 h-100 cs-video-placeholder d-flex align-items-center justify-content-center">
+  <div class="cs-video-placeholder d-flex align-items-center justify-content-center">
     <span class="cs-img-label">[ Hero Animation ]</span>
   </div>
   {% endif %}
+  </div>
 
   <!-- Logo — separate fixed element so mix-blend-mode blends against page content -->
   <a id="cs-logo" href="/" aria-label="Meddle Home" class="position-absolute top-0 start-0 pt-3 ps-3 ps-md-4 z-1 mix-blend-difference -white">
