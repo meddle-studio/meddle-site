@@ -1,11 +1,11 @@
 {% assign img = include.image %}
 {% assign slug = include.slug %}
-{% assign wide = include.wide %}
 {% comment %}
   Optional img.width for standalone media slots (not grid cells):
     measure — aligns with the text column on desktop
     full    — runs edge to edge of the viewport
   Omit for the default container width.
+  Optional img.video_portrait / img.poster_portrait: alternate video and poster for portrait-orientation devices.
 {% endcomment %}
 {% if img %}
 <figure class="cs-figure mb-0{% if img.width == 'measure' %} cs-figure--measure{% elsif img.width == 'full' %} cs-figure--full{% endif %}" data-aos="fade-in" data-aos-duration="500">
@@ -14,8 +14,14 @@
          class="w-100 d-block"
          {% if img.poster %}poster="{{ img.poster }}"{% endif %}
          title="{{ img.alt | default: '' }}">
+    {% if img.video_portrait %}
+    <source src="{{ img.video_portrait }}" type="video/mp4" media="(orientation: portrait)">
+    {% endif %}
     <source src="{{ img.video }}" type="video/mp4">
   </video>
+  {% if img.poster_portrait %}
+  <script>matchMedia('(orientation: portrait)').matches && (document.currentScript.previousElementSibling.poster = '{{ img.poster_portrait }}');</script>
+  {% endif %}
   {% elsif img.src %}
   <img src="{{ img.src }}" alt="{{ img.alt | default: '' }}" class="w-100 d-block" loading="lazy">
   {% else %}
@@ -24,8 +30,6 @@
   {% if img.caption %}
     {% if img.width == 'full' %}
     <figcaption class="cs-caption container-xxl mt-2">{{ img.caption }}</figcaption>
-    {% elsif wide %}
-    <figcaption class="cs-caption container-fluid px-md-4 mt-2">{{ img.caption }}</figcaption>
     {% else %}
     <figcaption class="cs-caption mt-2">{{ img.caption }}</figcaption>
     {% endif %}
