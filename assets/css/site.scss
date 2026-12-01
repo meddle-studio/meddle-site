@@ -80,19 +80,20 @@ $font-tertiary: 'Libre Baskerville';
 .-drkText    {color: rgba($white,.8) !important;}
 .-ltText     {color: rgba($grey, 1) !important;}
 .-muted      {color: rgba($grey, 0.5);}
-.-lt-grey       {color: var(--lt-grey) !important;}
+.-lt-grey    {color: var(--lt-grey) !important;}
 .-grey       {color: var(--grey) !important;}
 
 .-bg-black   {background-color: var(--black) !important;}
 .-bg-white   {background-color: var(--white) !important;color:var(--black);}
 .-bg-green   {background-color: var(--green) !important;}
 .-bg-purple  {background-color: var(--purple)!important;}
-.-bg-lt-grey    {background-color: var(--lt-grey) !important;color:var(--black);}
+.-bg-lt-grey {background-color: var(--lt-grey) !important;color:var(--black);}
 .-bg-grey    {background-color: var(--grey)  !important;}
 .-font       {font-family: $font !important;}
 .-font-secondary, .-mono {font-family: $font-secondary !important;}
 .-font-tertiary, .-serif  {font-family: $font-tertiary !important;font-optical-sizing: auto;}
 .-dec-none {text-decoration: none;}
+.-link-muted {color: inherit; border-bottom: 1px solid var(--grey); transition: color .5s ease; &:hover {color: var(--grey);}}
 .ml-auto{margin-left: auto !important;}
 .mr-auto{margin-right: auto !important;}
 a {text-decoration: none;}
@@ -788,6 +789,20 @@ section.svh-100 {
 .client, a.client {
   display: block;
 }
+// Work card placeholder
+.work-card-placeholder {
+  background: rgba(128, 128, 128, .08);
+  border: 1px solid rgba(128, 128, 128, .2);
+  span {
+    font-family: $font-secondary;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    opacity: .45;
+    padding: 0 1rem;
+    text-align: center;
+  }
+}
 .page-contact {
   #backBtn {
     position: absolute;
@@ -914,6 +929,21 @@ input[type="checkbox"]:checked + .project-chip { border-color: $white; color: $w
     color: $white !important;
 }
 .btn-meddle:disabled { background-color: #333; color: #666; }
+.btn-meddle.-external {
+    padding-top: 16px;
+    padding-bottom: 16px;
+    font-size: 14.5px;
+    &::after {
+        content: "";
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        margin-left: 8px;
+        background-color: currentColor;
+        -webkit-mask: url('/assets/images/arrow-top-right.svg') no-repeat center / contain;
+        mask: url('/assets/images/arrow-top-right.svg') no-repeat center / contain;
+    }
+}
 .-textButton {
   background: transparent; 
   border:none;
@@ -1196,6 +1226,24 @@ ul.no-good li::before {
     @supports (height: 100svh) { height: 100svh; }
   }
 
+  // ── Hero "under content" effect ──
+  // The media wrapper clips to the hero's box; the video inside is fixed to the viewport.
+  // As you scroll, the hero box (and its clip) moves up while the video stays still,
+  // so the following content appears to slide up over the video.
+  // clip-path (unlike transform) doesn't become a containing block for fixed children.
+  .cs-hero-media {
+    clip-path: inset(0);
+    > video,
+    > .cs-video-placeholder {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      @supports (height: 100lvh) { height: 100lvh; } // large viewport: no jump when mobile toolbars collapse
+    }
+  }
+
   // ── Case study nav scroll behaviour ──
   #cs-logo,
   #cs-nav {
@@ -1247,7 +1295,7 @@ ul.no-good li::before {
     font-weight: 400;
     line-height: 130%;
     letter-spacing: -.025em;
-    p, li {margin-bottom: 1em;}
+    p, li {margin-bottom: .67em;}
   }
   // ── Content sections (light bg) ──
   .cs-section {
@@ -1293,6 +1341,22 @@ ul.no-good li::before {
   .-bg-black .cs-img {
     background: rgba($white, 0.04);
     border-color: rgba($white, 0.08);
+  }
+
+  // ── Media width options (img.width in front matter) ──
+  .layout-main { overflow-x: clip; } // keep full-bleed media from causing horizontal scroll
+  .cs-figure--measure {
+    @media (min-width: 992px) {
+      width: calc(10 / 12 * 100%);
+      margin-left: calc(2 / 12 * 100%);
+    }
+    @media (min-width: 1200px) {
+      width: calc(8 / 12 * 100%);
+    }
+  }
+  .cs-figure--full {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
   }
 
   // ── Figure caption ──
@@ -1359,6 +1423,64 @@ ul.no-good li::before {
       border-top: 1px solid rgba($black, 0.1);
     }
   }
+  .ratio-5x6 { --bs-aspect-ratio: 120%; }
+
+  // ── Headings set at the size of the text they introduce ──
+  .cs-chapter-heading {
+    font-size: 21.6px;
+    line-height: 130%;
+    margin-bottom: .67em;
+  }
+  .cs-overview-lead .cs-lead,
+  .cs-overview-lead .cs-body p {
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -.042em;
+  }
+  .cs-lead { margin-bottom: .67em; }
+  .cs-subheading {
+    font-size: 1.2rem;
+    line-height: 1.4em;
+  }
+
+  // ── Headings styled as body text (section labels, client name in the h1) ──
+  .cs-label-heading,
+  .cs-title-client {
+    font-size: 1.2rem;
+    line-height: 1.4em;
+  }
+  .cs-label-heading { font-weight: 500; }
+  .cs-title-client { margin-bottom: 1rem; letter-spacing: -.042em; }
+
+  // ── At a glance ──
+  .cs-stats {
+    li {
+      align-items: baseline;
+      padding: 1.25rem 0;
+      & + li { border-top: 1px solid rgba($black, 0.1); }
+      &:first-child { padding-top: 0; }
+    }
+    .cs-stat-value {
+      font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -.042em;
+      font-variant-numeric: tabular-nums;
+    }
+    .cs-stat-text { line-height: 1.3; }
+  }
+
+  // ── Chapter points ──
+  .cs-points .cs-point {
+    border-top: 1px solid rgba($black, 0.1);
+    padding: 1rem 0 2.5rem;
+    @media (min-width: 768px) {
+      &:nth-child(odd) { padding-right: 2.5rem; }
+    }
+    h3, p { margin-bottom: .67em; }
+    p:last-child { margin-bottom: 0; }
+  }
+
   #credits.cs-section .cs-label {
     font-size: 0.9rem;
   }
@@ -1372,8 +1494,8 @@ ul.no-good li::before {
     #the-client.cs-section {padding-bottom: 3rem;}
   }
   @media screen and (min-width: 768px) {
-    .cs-body, .cs-body p, .cs-body li {font-size: 24px;}
-    .cs-pullquote p {font-size: 32px;}
+    .cs-body, .cs-body p, .cs-body li, .cs-chapter-heading {font-size: 24px;}
+    .cs-pullquote p, .cs-overview-lead .cs-lead, .cs-overview-lead .cs-body p {font-size: 32px;}
     .cs-quote .quotation {font-size: 91px;}
   }
   @media screen and (min-width: 768px) and (max-width: 991.98px) {
@@ -1387,8 +1509,8 @@ ul.no-good li::before {
   }
   @media screen and (min-width: 1200px) {
     h1 {font-size: 80px;}
-    .cs-body, .cs-body p, .cs-body li {font-size: 32px;}
-    .cs-pullquote p {font-size: 42px;}
+    .cs-body, .cs-body p, .cs-body li, .cs-chapter-heading {font-size: 32px;}
+    .cs-pullquote p, .cs-overview-lead .cs-lead, .cs-overview-lead .cs-body p {font-size: 42px;}
     .cs-quote .quotation {line-height: 1;font-size: 100px;}
   }
 }
