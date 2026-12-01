@@ -13,8 +13,8 @@ client_url: "https://www.bankatpeoples.com/"
 card_video:
   landscape: /assets/images/work/peoplesbank/peoplesbank-teaser-1080p30.mp4
   portrait:  /assets/images/work/peoplesbank/peoplesbank-teaser-4x5-1080x1350.mp4
-  poster:    /assets/images/work/peoplesbank/poster-teaser.jpg
-  poster_portrait: /assets/images/work/peoplesbank/poster-teaser-4x5.jpg
+  poster:    /assets/images/work/peoplesbank/peoplesbank-homepage-hero-tablet.webp
+  poster_portrait: /assets/images/work/peoplesbank/06-peoplesbank-locations-mobile-poster.webp
 
 client_description: "Mutual savings bank founded in 1885, shaped by customers and communities rather than shareholders, running on a modern cloud banking core."
 industry: "Financial Services / Community Banking"
@@ -43,8 +43,8 @@ services:
 hero_video:
   landscape: /assets/images/work/peoplesbank/peoplesbank-teaser-1080p30.mp4
   portrait:  /assets/images/work/peoplesbank/peoplesbank-teaser-4x5-1080x1350.mp4
-  poster:    /assets/images/work/peoplesbank/poster-teaser.jpg
-  poster_portrait: /assets/images/work/peoplesbank/poster-teaser-4x5.jpg
+  poster:    /assets/images/work/peoplesbank/01-peoplesbank-cs--thumb2.webp
+  poster_portrait: /assets/images/work/01-peoplesbank-cs-portrait--thumb.webp
 
 sections:
 
@@ -59,7 +59,9 @@ sections:
       url: "https://bankatpeoples.com"
     image:
       video: /assets/images/work/peoplesbank/01-peoplesbank-cs.mp4
+      video_portrait: /assets/images/work/peoplesbank/01-peoplesbank-cs--portrait.mp4
       poster: /assets/images/work/peoplesbank/poster-cs.jpg
+      poster_portrait: /assets/images/work/peoplesbank/poster-4x5.jpg
       alt: "New PeoplesBank site: overview"
       width: measure
 
@@ -71,6 +73,12 @@ chapters:
       The legacy site was a 205-page sprawl that had compounded technical debt for years. Core details like rates, officer bios, branch hours, and alerts relied on brittle XML feeds, while the phone number, routing number, and NMLS ID appeared 296 times, in the footer and in static page text. Routine updates were a logistical headache.
 
       The even bigger issue was what visitors saw. The site felt dated, and it was organized around the bank’s product structure, not around what people came to&nbsp;do.
+    images:
+      - src: /assets/images/work/peoplesbank/before1.webp
+        caption: "Samples of old website"
+        alt: "Samples of old website"
+        ratio: "16x9"
+        width: measure
     subsections:
       - statement:
           label: "The idea"
@@ -113,12 +121,24 @@ chapters:
 
       Behind the interface, a visual editor and structured content let the bank manage products, people, rates and shared information without rebuilding anything by hand. Officers, FAQs, locations, and products each live in one place and can be queried and printed wherever they're needed. Lead forms from the bank's CRM paste straight in and render in the site's own design, without loading the vendor script defaults that would otherwise take&nbsp;over.
     images:
-      - src: /assets/images/work/peoplesbank/02-peoplesbank-components.webp
-        alt: "Design system: components and page templates"
+      - src: /assets/images/work/peoplesbank/pb-design-system.webp
+        alt: "Atomic design system"
         ratio: "16x9"
-      - placeholder: "Content-only editor"
+      - video: /assets/images/work/peoplesbank/11-components-type-scale-4x5-web-1080x1350p-sm.mp4
+        poster: /assets/images/work/peoplesbank/11-components-type-scale-4x5-poster.webp
+        alt: "Components type scale"
         ratio: "5x6"
-      - placeholder: "CRM lead form in the site's design"
+      - video: /assets/images/work/peoplesbank/08-built-in-themes-4x5-web-1080x1350p-sm.mp4
+        poster: /assets/images/work/peoplesbank/08-built-in-themes-4x5-web-1080x1350p-sm.mp4
+        alt: "Built-in themes"
+        ratio: "5x6"
+      - video: /assets/images/work/peoplesbank/10-instance-swap-breakpoint-4x5-web-1080x1350p-sm.mp4
+        poster: /assets/images/work/peoplesbank/10-instance-swap-breakpoint-4x5-poster.webp
+        alt: "Instance swap breakpoint"
+        ratio: "5x6"
+      - video: /assets/images/work/peoplesbank/09-page-assembly-4x5-web-1080x1350p-sm.mp4
+        poster: /assets/images/work/peoplesbank/09-page-assembly-4x5-poster.webp
+        alt: "Page assembly"
         ratio: "5x6"
 
   - label: "Trust"
@@ -131,9 +151,9 @@ chapters:
           The bank's biggest operational pain was rates, officer bios, location hours and alerts living in several places and drifting apart. Now every rate is entered once, on a single rate sheet in the admin, and every page that shows it reads from that source when the page loads. A visitor going from the checking page to the rates page sees the same number, every time.
 
           Each change is saved as a revision that can be restored, recorded in an activity log for routine compliance audits, and flagged automatically if its effective date goes stale.
-        image:
-          placeholder: "Rate sheet in the admin, with revision history"
-          ratio: "16x9"
+        # image:
+        #   placeholder: "Rate sheet in the admin, with revision history"
+        #   ratio: "16x9"
       - subheading: "One source for every bank&nbsp;detail."
         body: |
           The same principle covers the main phone line, routing number, NMLS ID, and online-banking links. Each of these now reads from a single settings screen, and an automated check blocks the release if a typed copy comes back.

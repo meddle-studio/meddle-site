@@ -278,11 +278,7 @@ classes: page-case-study -bg-white
       {% endif %}
       {% if sub.images %}
       {% for img in sub.images %}
-        {% if img.wide %}
-        <div class="mt-4" data-aos="fade-in" data-aos-duration="500">{% include cs-image.html image=img slug=page.slug wide=true %}</div>
-        {% else %}
         <div class="mt-4" data-aos="fade-in" data-aos-duration="500">{% include cs-image.html image=img slug=page.slug %}</div>
-        {% endif %}
       {% endfor %}
       {% endif %}
 

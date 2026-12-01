@@ -71,9 +71,9 @@ sections:
     #   cite: "AC Stinson, Founder, Armor Bands"
     image:
       placeholder: "Samples of old identity"
-      caption: "Samples of old identity."
+      caption: "Samples of old identity"
       ratio: "16x9"
-      wide: true
+      width: measure
       src: "/assets/images/work/armor-bands/02-old-identity.webp"
       alt: "Samples of old identity."
 
@@ -87,11 +87,11 @@ sections:
 
     image:
       placeholder: "New identity"
-      wide: true
-      caption: "Samples of new identity."
+      caption: "Samples of new identity"
       ratio: "16x9"
       src: "/assets/images/work/armor-bands/03-new-identity.webp"
       alt: "New identity"
+      width: full
 
   identity:
     intro: |
