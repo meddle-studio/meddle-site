@@ -37,3 +37,5 @@ gem "logger", "~> 1.7"
 gem "rexml", "~> 3.4"
 
 gem "minify_html", "~> 0.18"
+
+gem "csv", "~> 3.3"
