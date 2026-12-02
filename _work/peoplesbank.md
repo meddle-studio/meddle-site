@@ -70,7 +70,7 @@ chapters:
   - label: "Challenge"
     id: "the-challenge"
     intro: |
-      The legacy site was a 205-page sprawl that had compounded technical debt for years. Core details like rates, officer bios, branch hours, and alerts relied on brittle XML feeds, while the phone number, routing number, and NMLS ID appeared 296 times, in the footer and in static page text. Routine updates were a logistical headache.
+      The legacy site was a 205-page sprawl that had compounded technical debt for years. Core details like rates, officer bios, branch hours, and alerts relied on brittle XML feeds, while the phone number, routing number, and NMLS ID were scattered through static page text, so a single change could leave outdated information live somewhere on the site. Routine updates were a logistical headache.
 
       The even bigger issue was what visitors saw. The site felt dated, and it was organized around the bank’s product structure, not around what people came to&nbsp;do.
     images:
