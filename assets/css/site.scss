@@ -90,7 +90,9 @@ $font-tertiary: 'Libre Baskerville';
 .-bg-lt-grey {background-color: var(--lt-grey) !important;color:var(--black);}
 .-bg-grey    {background-color: var(--grey)  !important;}
 .-font       {font-family: $font !important;}
-.-font-secondary, .-mono {font-family: $font-secondary !important;}
+.-font-secondary, .-mono {font-family: $font-secondary !important; font-weight: 500;}
+// Exception: XXL CTA buttons (nav-link wrapping a mono heading) stay regular weight
+.nav-link > :is(h1, h2, .h1, .h2).-font-secondary {font-weight: 400;}
 .-font-tertiary, .-serif  {font-family: $font-tertiary !important;font-optical-sizing: auto;}
 .-dec-none {text-decoration: none;}
 .-link-muted {color: inherit; border-bottom: 1px solid var(--grey); transition: color .5s ease; &:hover {color: var(--grey);}}
@@ -486,6 +488,7 @@ svg.icon rect[stroke] {
     line-height: 1;
     margin-left: 4px;
     font-family: $font-secondary;
+    font-weight: 500;
     text-transform: uppercase;
 }
 
@@ -605,6 +608,7 @@ header .position-sticky.w-100 {
     line-height: 1;
     margin-left: 4px;
     font-family: $font-secondary;
+    font-weight: 500;
     text-transform: uppercase;
     font-size: 14px;
 }
@@ -795,6 +799,7 @@ section.svh-100 {
   border: 1px solid rgba(128, 128, 128, .2);
   span {
     font-family: $font-secondary;
+    font-weight: 500;
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: .12em;
@@ -917,6 +922,7 @@ input[type="checkbox"]:checked + .project-chip { border-color: $white; color: $w
     line-height: 1;
     margin-left: 4px;
     font-family: $font-secondary;
+    font-weight: 500;
     text-transform: uppercase;
     font-size: 14px;
     border: 1.5px solid $white;
@@ -1127,7 +1133,7 @@ ul.no-good li::before {
   // Timeline: ruled columns, one inked decision day (the section's one interference)
   .sprint-weeks {
     display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0 0;
-    font-family: $font-secondary; font-size: 12px; text-transform: uppercase; color: $grey;
+    font-family: $font-secondary; font-weight: 500; font-size: 12px; text-transform: uppercase; color: $grey;
     span { border-bottom: 1px solid rgba($black, .42); padding-bottom: .5rem; }
     @media (max-width: 991.98px) { display: none; }
   }
@@ -1138,7 +1144,7 @@ ul.no-good li::before {
       padding: 1.25rem 1.25rem 2.5rem; border-left: 1px solid rgba($black, .42);
       &:first-child { border-left-color: transparent; padding-left: 0; }
     }
-    .when { display: block; font-family: $font-secondary; font-size: 12px; text-transform: uppercase; color: $grey; margin-bottom: 1rem; }
+    .when { display: block; font-family: $font-secondary; font-weight: 500; font-size: 12px; text-transform: uppercase; color: $grey; margin-bottom: 1rem; }
     h3 { font-size: 1.4rem !important; font-weight: 600; margin-bottom: .5rem; }
     p { font-size: 1rem !important; font-weight: 400; line-height: 1.4; color: rgba($black, .75); margin: 0; }
     li.is-key { background: $black; color: $white; border-left-color: $black; padding-left: 1.25rem;
@@ -1155,13 +1161,13 @@ ul.no-good li::before {
   .sprint-deliverables {
     list-style: none; margin: 0; padding: 0;
     li { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid rgba($black, .42); }
-    .num { font-family: $font-secondary; font-size: 12.6px; color: $grey; padding-top: .45rem; }
+    .num { font-family: $font-secondary; font-weight: 500; font-size: 12.6px; color: $grey; padding-top: .45rem; }
     h3 { font-size: 1.5rem !important; font-weight: 600; margin: 0 0 .25rem; }
     p { font-size: 1.05rem !important; font-weight: 400; color: rgba($black, .75); margin: 0; }
   }
   .sprint-new {
     display: inline-block; vertical-align: middle; margin-left: .5rem;
-    font-family: $font-secondary; font-size: 11px; font-weight: 400; text-transform: uppercase; letter-spacing: 0;
+    font-family: $font-secondary; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0;
     padding: 5px 10px; border-radius: 54px; background: $black; color: $white;
   }
   .sprint-price {
@@ -1189,7 +1195,7 @@ ul.no-good li::before {
     figure.is-wide { grid-column: 1 / -1; }
     // Set --focus on an img to frame its subject inside the crop (defaults to center)
     img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: var(--focus, 50% 50%); }
-    figcaption { font-family: $font-secondary; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: $grey; margin-top: .6rem; }
+    figcaption { font-family: $font-secondary; font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: $grey; margin-top: .6rem; }
     @media (min-width: 992px) { grid-template-columns: repeat(4, minmax(0, 1fr)); figure.is-wide { grid-column: 1 / -1; } }
     @media (max-width: 575.98px) { grid-template-columns: 1fr; }
   }
@@ -1279,6 +1285,7 @@ ul.no-good li::before {
   .cs-services {
     li {
       font-family: $font-secondary;
+      font-weight: 500;
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.1em;
@@ -1324,6 +1331,7 @@ ul.no-good li::before {
 
   .cs-img-label {
     font-family: $font-secondary;
+    font-weight: 500;
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.12em;
@@ -1362,6 +1370,7 @@ ul.no-good li::before {
   // ── Figure caption ──
   .cs-caption {
     font-family: $font-secondary;
+    font-weight: 500;
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
