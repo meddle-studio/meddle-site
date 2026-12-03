@@ -23,7 +23,7 @@
   <script>matchMedia('(orientation: portrait)').matches && (document.currentScript.previousElementSibling.poster = '{{ img.poster_portrait }}');</script>
   {% endif %}
   {% elsif img.src %}
-  <img src="{{ img.src }}" alt="{{ img.alt | default: '' }}" class="w-100 d-block" loading="lazy">
+  <img src="{{ img.src }}" {{ img.src | image_size }} alt="{{ img.alt | default: '' }}" class="w-100 d-block" loading="lazy">
   {% else %}
   <div class="ratio ratio-{{ img.ratio | default: '16x9' }}"><div class="cs-img"><span class="cs-img-label">{{ img.placeholder }}</span></div></div>
   {% endif %}

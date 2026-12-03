@@ -1367,6 +1367,9 @@ ul.no-good li::before {
     margin-left: calc(50% - 50vw);
   }
 
+  // img tags carry width/height attributes (for layout + Reader); keep them scaling by aspect ratio
+  .cs-figure img { height: auto; }
+
   // ── Figure caption ──
   .cs-caption {
     font-family: $font-secondary;
