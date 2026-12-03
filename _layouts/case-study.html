@@ -98,10 +98,10 @@ classes: page-case-study -bg-white
       </div>
       {% if s.pullquote %}
       <div class="row g-0 align-items-center mt-md-5">
-        <div class="col-12 col-md-6 cs-pullquote text-center order-md-2 mb-4 mb-md-0 pb-5 pb-md-0" data-aos="fade-in" data-aos-duration="500">
+        <blockquote class="col-12 col-md-6 cs-pullquote text-center order-md-2 mb-4 mb-md-0 pb-5 pb-md-0" data-aos="fade-in" data-aos-duration="500">
           <p class="-black h2 -serif font-italic mb-4 px-md-4">“{{ s.pullquote.text }}”</p>
           {% if s.pullquote.cite %}<cite>— {{ s.pullquote.cite }}</cite>{% endif %}
-        </div>
+        </blockquote>
         <div class="col-12 col-md-6 cs-image order-md-1" data-aos="fade-in" data-aos-duration="500">
           {% if s.image %}{% include cs-image.html image=s.image slug=page.slug %}{% endif %}
         </div>
@@ -152,10 +152,10 @@ classes: page-case-study -bg-white
       </div>
       {% if s.pullquote %}
       <div class="row g-0 align-items-center mt-md-5">
-        <div class="col-12 col-md-6 cs-pullquote text-center order-md-2 mb-4 mb-md-0 pb-5 pb-md-0" data-aos="fade-in" data-aos-duration="500">
+        <blockquote class="col-12 col-md-6 cs-pullquote text-center order-md-2 mb-4 mb-md-0 pb-5 pb-md-0" data-aos="fade-in" data-aos-duration="500">
           <p class="-black h2 -serif font-italic mb-4 px-md-4">“{{ s.pullquote.text }}”</p>
           {% if s.pullquote.cite %}<cite>— {{ s.pullquote.cite }}</cite>{% endif %}
-        </div>
+        </blockquote>
         <div class="col-12 col-md-6 cs-image order-md-1" data-aos="fade-in" data-aos-duration="500">
           {% if s.image %}{% include cs-image.html image=s.image slug=page.slug %}{% endif %}
         </div>
@@ -183,10 +183,10 @@ classes: page-case-study -bg-white
       </div>
       {% if s.pullquote %}
       <div class="row g-0 align-items-center mt-md-5">
-        <div class="col-12 col-md-6 cs-pullquote text-center order-md-2 mb-4 mb-md-0 pb-5 pb-md-0" data-aos="fade-in" data-aos-duration="500">
+        <blockquote class="col-12 col-md-6 cs-pullquote text-center order-md-2 mb-4 mb-md-0 pb-5 pb-md-0" data-aos="fade-in" data-aos-duration="500">
           <p class="-black h2 -serif font-italic mb-4 px-md-4">“{{ s.pullquote.text }}”</p>
           {% if s.pullquote.cite %}<cite>— {{ s.pullquote.cite }}</cite>{% endif %}
-        </div>
+        </blockquote>
         <div class="col-12 col-md-6 cs-image order-md-1" data-aos="fade-in" data-aos-duration="500">
           {% if s.image %}{% include cs-image.html image=s.image slug=page.slug %}{% endif %}
         </div>
@@ -297,7 +297,7 @@ classes: page-case-study -bg-white
           {% assign photo_src = grid.srcs[idx] %}
           <div class="ratio ratio-1x1">
             {% if photo_src %}
-            <img src="{{ photo_src }}" alt="{{ caption }}" class="w-100 h-100 object-fit-cover" data-aos="fade-in" data-aos-duration="500">
+            <img src="{{ photo_src }}" {{ photo_src | image_size }} alt="{{ caption }}" class="w-100 h-100 object-fit-cover" data-aos="fade-in" data-aos-duration="500">
             {% else %}
             <div class="cs-img"><span class="cs-img-label">{{ caption }}</span></div>
             {% endif %}

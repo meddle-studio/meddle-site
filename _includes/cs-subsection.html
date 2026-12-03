@@ -27,10 +27,10 @@
 
   {% if sub.pullquote %}
   <div class="row g-0 align-items-center mt-md-5">
-    <div class="col-12 col-md-6 cs-pullquote text-center order-md-2 mb-4 mb-md-0 pb-5 pb-md-0" data-aos="fade-in" data-aos-duration="500">
+    <blockquote class="col-12 col-md-6 cs-pullquote text-center order-md-2 mb-4 mb-md-0 pb-5 pb-md-0" data-aos="fade-in" data-aos-duration="500">
       <p class="-black h2 -serif font-italic mb-4 px-md-4">“{{ sub.pullquote.text }}”</p>
       {% if sub.pullquote.cite %}<cite>— {{ sub.pullquote.cite }}</cite>{% endif %}
-    </div>
+    </blockquote>
     <div class="col-12 col-md-6 cs-image order-md-1" data-aos="fade-in" data-aos-duration="500">
       {% if sub.image %}{% include cs-image.html image=sub.image slug=slug %}{% endif %}
     </div>
