@@ -232,29 +232,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const initialTheme = [...layout.classList].find(c => c.startsWith('theme-')) || 'theme-dark';
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            const targetTheme = 'theme-' + entry.target.dataset.scrollTheme;
-            if (entry.isIntersecting) {
-                setTheme(targetTheme);
-            } else if (entry.boundingClientRect.top > window.innerHeight * 0.5) {
-                // Trigger is still below the viewport midpoint — restore initial theme
-                setTheme(initialTheme);
+    const applyActiveTheme = () => {
+        const midpoint = window.innerHeight * 0.5;
+        let activeTheme = initialTheme;
+        triggers.forEach(el => {
+            if (el.getBoundingClientRect().top < midpoint) {
+                activeTheme = 'theme-' + el.dataset.scrollTheme;
             }
-            // Trigger has scrolled past above — keep current theme
         });
-    }, { rootMargin: '0px 0px -50% 0px', threshold: 0 });
+        if (!layout.classList.contains(activeTheme)) setTheme(activeTheme);
+    };
 
+    const observer = new IntersectionObserver(applyActiveTheme, { rootMargin: '0px 0px -50% 0px', threshold: 0 });
     triggers.forEach(el => observer.observe(el));
 
-    // Sync on load: find the last trigger already above the midpoint and apply its theme
-    let activeTheme = initialTheme;
-    triggers.forEach(el => {
-        if (el.getBoundingClientRect().top < window.innerHeight * 0.5) {
-            activeTheme = 'theme-' + el.dataset.scrollTheme;
-        }
-    });
-    setTheme(activeTheme);
+    applyActiveTheme();
 });
 
 // ─── Autoplay videos: respect reduced motion, pause when off screen ───
