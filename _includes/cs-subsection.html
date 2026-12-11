@@ -1,0 +1,45 @@
+{% assign sub = include.sub %}
+{% assign slug = include.slug %}
+{% comment %}
+  One sub-section of a case-study chapter:
+  - label, subheading, body
+  - statement (label + text): a grey label beside body-size text, like a section opener
+  - pullquote + image: quote beside the image
+  - images: full width, stacked
+{% endcomment %}
+<div class="cs-subsection">
+  {% if sub.statement %}
+  <div class="row g-0">
+    <div class="col-12 col-lg-2">
+      <h3 class="cs-label-heading mb-4 -grey" data-aos="fade-in" data-aos-duration="500">{{ sub.statement.label }}</h3>
+    </div>
+    <div class="col-12 col-lg-10 col-xl-8 cs-body -black" data-aos="fade-in" data-aos-duration="500">{{ sub.statement.text | markdownify }}</div>
+  </div>
+  {% endif %}
+
+  {% if sub.label or sub.subheading or sub.body %}
+  <div class="col-12 col-lg-6 col-xl-5 offset-lg-2" data-aos="fade-in" data-aos-duration="500">
+    {% if sub.label %}<h3 class="cs-label-heading cs-label mb-2">{{ sub.label }}</h3>{% endif %}
+    {% if sub.subheading %}<h3 class="cs-subheading -black -medium mb-3">{{ sub.subheading }}</h3>{% endif %}
+    {% if sub.body %}<div class="-text">{{ sub.body | markdownify }}</div>{% endif %}
+  </div>
+  {% endif %}
+
+  {% if sub.pullquote %}
+  <div class="row g-0 align-items-center mt-md-5">
+    <blockquote class="col-12 col-md-6 cs-pullquote text-center order-md-2 mb-4 mb-md-0 pb-5 pb-md-0" data-aos="fade-in" data-aos-duration="500">
+      <p class="-black h2 -serif font-italic mb-4 px-md-4">“{{ sub.pullquote.text }}”</p>
+      {% if sub.pullquote.cite %}<cite>— {{ sub.pullquote.cite }}</cite>{% endif %}
+    </blockquote>
+    <div class="col-12 col-md-6 cs-image order-md-1" data-aos="fade-in" data-aos-duration="500">
+      {% if sub.image %}{% include cs-image.html image=sub.image slug=slug %}{% endif %}
+    </div>
+  </div>
+  {% elsif sub.image %}
+  <div class="mt-4" data-aos="fade-in" data-aos-duration="500">{% include cs-image.html image=sub.image slug=slug %}</div>
+  {% endif %}
+
+  {% for img in sub.images %}
+  <div class="mt-4" data-aos="fade-in" data-aos-duration="500">{% include cs-image.html image=img slug=slug %}</div>
+  {% endfor %}
+</div>
