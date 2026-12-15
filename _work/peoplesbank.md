@@ -51,7 +51,7 @@ sections:
   overview:
     lead: "<span class='-semiBold'>A people-first bank deserves a people&#8209;first digital&nbsp;experience.</span>"
     body: |
-      PeoplesBank is a mutual savings bank founded in 1885 that also runs on one of the most modern banking cores in the country. As a mutual bank, its decisions are shaped by customers and communities, rather than shareholders. Our task was to make that difference tangible online, bringing longstanding local roots and modern digital capability into the same&nbsp;experience.
+      PeoplesBank is a mutual savings bank founded in 1885 that also runs on one of the most modern banking cores in the country. As a mutual bank, its decisions are shaped by customers and communities, rather than shareholders. Our task was to make that difference visible online, bringing longstanding local roots and modern digital capability into the same&nbsp;experience.
 
       PeoplesBank's identity is by <a href="https://ctpboston.com/" target="_blank" rel="noopener" class="-link-muted">CTP&nbsp;Boston</a>. We took on the digital strategy, UX, design system, and website&nbsp;build.
     link:
@@ -92,7 +92,7 @@ chapters:
     id: "the-strategy"
     heading: "Start with people. Not&nbsp;products."
     intro: |
-      We organized key user journeys around what visitors want to accomplish. Mortgage exploration begins with a goal (buying a first home, refinancing, or accessing equity) before asking anyone to learn the bank's product lineup. Supporting resources give first-time buyers more context before they move toward an application.
+      We organized key user journeys around what visitors want to accomplish. Mortgage visitors choose a goal first (buying a first home, refinancing, or tapping home equity), and the page shapes itself around that choice. Supporting resources give first-time buyers more context before they move toward an application.
 
       That approach gives financial health a practical role in the experience: helping people understand their options, not simply presenting another application button. Business banking follows the same relationship-led direction, with pathways to bankers and experiences for municipalities and&nbsp;nonprofits.
     images:
@@ -117,9 +117,9 @@ chapters:
     id: "the-website"
     heading: "A brand built to&nbsp;work."
     intro: |
-      We extended CTP Boston's brand identity into digital: a reusable design system of more than 60 components and 17 page templates. Product illustrations, responsive layouts and selective motion bring out the brand's personality. Complex mobile interactions were simplified with low-bandwidth performance and ease of reading in&nbsp;mind.
+      The design system takes CTP Boston's brand identity and makes it work on screen through 62 reusable components and 17 page templates. Product illustrations, responsive layouts and selective motion bring out the brand's personality. Complex mobile interactions were simplified with low-bandwidth performance and ease of reading in&nbsp;mind.
 
-      Behind the interface, a visual editor and structured content let the bank manage products, people, rates and shared information without rebuilding anything by hand. Officers, FAQs, locations, and products each live in one place and can be queried and printed wherever they're needed. Lead forms from the bank's CRM paste straight in and render in the site's own design, without loading the vendor script defaults that would otherwise take&nbsp;over.
+      Behind the interface, a visual editor and structured content let the bank manage products, people, rates and shared information without rebuilding anything by hand. Officers, FAQs, locations, and products each live in one place and can be queried and printed wherever they're needed. Lead forms from the bank’s CRM paste straight in and render in the site's own design instead of the vendor's default&nbsp;styling.
     images:
       - src: /assets/images/work/peoplesbank/pb-design-system.webp
         alt: "Atomic design system"
@@ -216,7 +216,7 @@ chapters:
   - id: "the-result"
     heading: "People first. Down to the last&nbsp;interaction."
     intro: |
-      A mutual bank's difference shows in how it helps people. PeoplesBank's new front door is as modern as the bank behind it, and organized around the people it belongs to.
+      PeoplesBank's difference has always been how it treats people. Now it has a new front door as modern as the bank behind it, and organized around the people it belongs&nbsp;to.
     images:
       - src: /assets/images/work/peoplesbank/03-peoplesbank.webp
         alt: "Clean, modern interface"
