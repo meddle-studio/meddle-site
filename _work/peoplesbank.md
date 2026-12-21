@@ -117,7 +117,7 @@ chapters:
     id: "the-website"
     heading: "A brand built to&nbsp;work."
     intro: |
-      The design system takes CTP Boston's brand identity and makes it work on screen through 62 reusable components and 17 page templates. Product illustrations, responsive layouts and selective motion bring out the brand's personality. Complex mobile interactions were simplified with low-bandwidth performance and ease of reading in&nbsp;mind.
+      The design system takes PeopleBank's refreshed brand identity and makes it work on screen through 62 reusable components and 17 page templates. Product illustrations, responsive layouts and selective motion bring out the brand's personality. Complex mobile interactions were simplified with low-bandwidth performance and ease of reading in&nbsp;mind.
 
       Behind the interface, a visual editor and structured content let the bank manage products, people, rates and shared information without rebuilding anything by hand. Officers, FAQs, locations, and products each live in one place and can be queried and printed wherever they're needed. Lead forms from the bank’s CRM paste straight in and render in the site's own design instead of the vendor's default&nbsp;styling.
     images:
@@ -164,7 +164,7 @@ chapters:
           Branch details sync daily from the bank's location system, and "open now" is worked out on the visitor's own device from the full hours schedule, so it's always current. If the sync's feed drops a record, the branch is flagged for review and stays on the site.
         pullquote:
           text: "It’s behaving like an&nbsp;app."
-          cite: "Matthew Wrobel, First Vice President, Marketing Technology, PeoplesBank"
+          cite: "Matthew Wrobel, First Vice President, Marketing Technology &amp; Design, PeoplesBank"
         image:
           video: /assets/images/work/peoplesbank/peoplesbank-locations-mobile-sm.mp4
           poster: /assets/images/work/peoplesbank/06-peoplesbank-locations-mobile-poster.webp
@@ -223,10 +223,10 @@ chapters:
         ratio: "16x9"
 
 quote:
-  text: "I would go on tour with the website based on what we’ve seen so&nbsp;far."
-  attribution: "Matthew Wrobel<br>First Vice President, Marketing Technology, PeoplesBank"
+  text: "I'm walking away from this project with a best-in-class web experience, and a desire to find another excuse to partner with Meddle."
+  attribution: "Matthew Wrobel<br>First Vice President, Marketing Technology &amp; Design, PeoplesBank"
 
-thanks: "Thanks to Matthew, Michael, Amy, and the whole PeoplesBank team, and to our partners at CTP Boston and Starmark."
+thanks: "Thanks to Matthew, Mike, Amanda, Amy, and the whole PeoplesBank team, and to our partners at CTP Boston and Starmark."
 
 credits:
   - role: "Digital strategy, UX, design system, and website build"
