@@ -156,7 +156,7 @@ chapters:
         #   ratio: "16x9"
       - subheading: "One source for every bank&nbsp;detail."
         body: |
-          The same principle covers the main phone line, routing number, NMLS ID, and online-banking links. Each of these now reads from a single settings screen, and an automated check blocks the release if a typed copy comes back.
+          The same principle covers the main phone line, routing number, NMLS ID, and online-banking links. Each of these now reads from a single settings screen.
       - subheading: "A locator as intuitive as the best map&nbsp;apps."
         body: |
           The custom locator interface brings PeoplesBank's branches and the Allpoint network of more than 55,000 surcharge-free ATMs worldwide (the basis of the bank's free-ATM promise) into one map, with filtering, current-location search, and directions. On mobile, a draggable list over the map follows familiar mapping conventions.
