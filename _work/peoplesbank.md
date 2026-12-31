@@ -164,7 +164,7 @@ chapters:
           Branch details sync daily from the bank's location system, and "open now" is worked out on the visitor's own device from the full hours schedule, so it's always current. If the sync's feed drops a record, the branch is flagged for review and stays on the site.
         pullquote:
           text: "It’s behaving like an&nbsp;app."
-          cite: "Matthew Wrobel, First Vice President, Marketing Technology &amp; Design, PeoplesBank"
+          cite: "Matt Wrobel, First Vice President, Marketing Technology &amp; Design, PeoplesBank"
         image:
           video: /assets/images/work/peoplesbank/peoplesbank-locations-mobile-sm.mp4
           poster: /assets/images/work/peoplesbank/06-peoplesbank-locations-mobile-poster.webp
@@ -224,9 +224,9 @@ chapters:
 
 quote:
   text: "I'm walking away from this project with a best-in-class web experience, and a desire to find another excuse to partner with Meddle."
-  attribution: "Matthew Wrobel<br>First Vice President, Marketing Technology &amp; Design, PeoplesBank"
+  attribution: "Matt Wrobel<br>First Vice President, Marketing Technology &amp; Design, PeoplesBank"
 
-thanks: "Thanks to Matthew, Mike, Amanda, Amy, and the whole PeoplesBank team, and to our partners at CTP Boston and Starmark."
+thanks: "Thanks to Matt, Mike, Amanda, Amy, and the whole PeoplesBank team, and to our partners at CTP Boston and Starmark."
 
 credits:
   - role: "Digital strategy, UX, design system, and website build"
