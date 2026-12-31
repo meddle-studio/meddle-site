@@ -232,29 +232,72 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const initialTheme = [...layout.classList].find(c => c.startsWith('theme-')) || 'theme-dark';
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            const targetTheme = 'theme-' + entry.target.dataset.scrollTheme;
-            if (entry.isIntersecting) {
-                setTheme(targetTheme);
-            } else if (entry.boundingClientRect.top > window.innerHeight * 0.5) {
-                // Trigger is still below the viewport midpoint — restore initial theme
-                setTheme(initialTheme);
+    const applyActiveTheme = () => {
+        const midpoint = window.innerHeight * 0.5;
+        let activeTheme = initialTheme;
+        triggers.forEach(el => {
+            if (el.getBoundingClientRect().top < midpoint) {
+                activeTheme = 'theme-' + el.dataset.scrollTheme;
             }
-            // Trigger has scrolled past above — keep current theme
         });
-    }, { rootMargin: '0px 0px -50% 0px', threshold: 0 });
+        if (!layout.classList.contains(activeTheme)) setTheme(activeTheme);
+    };
 
+    const observer = new IntersectionObserver(applyActiveTheme, { rootMargin: '0px 0px -50% 0px', threshold: 0 });
     triggers.forEach(el => observer.observe(el));
 
-    // Sync on load: find the last trigger already above the midpoint and apply its theme
-    let activeTheme = initialTheme;
-    triggers.forEach(el => {
-        if (el.getBoundingClientRect().top < window.innerHeight * 0.5) {
-            activeTheme = 'theme-' + el.dataset.scrollTheme;
-        }
+    applyActiveTheme();
+});
+
+// ─── Autoplay videos: respect reduced motion, pause when off screen ───
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+const isOnScreen = (el) => {
+    const r = (el.closest('.cs-hero-media') || el).getBoundingClientRect();
+    return r.bottom > 0 && r.top < window.innerHeight;
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    const videos = [...document.querySelectorAll('video[autoplay]')];
+    if (!videos.length) return;
+
+    const tryPlay = (video) => {
+        if (reduceMotion.matches) return;
+        const p = video.play();
+        if (p) p.catch(() => {});
+    };
+
+    // Reduced motion on load: cancel autoplay and reset to the poster (or first frame)
+    if (reduceMotion.matches) {
+        videos.forEach(video => {
+            video.pause();
+            video.removeAttribute('autoplay');
+            video.preload = video.poster ? 'none' : 'metadata';
+            video.load();
+        });
+    }
+
+    // Setting changed while the page is open: pause or resume what's on screen
+    reduceMotion.addEventListener('change', () => {
+        videos.forEach(video => {
+            if (reduceMotion.matches) video.pause();
+            else if (isOnScreen(video)) tryPlay(video);
+        });
     });
-    setTheme(activeTheme);
+
+    // Only play videos while they're in the viewport
+    // A fixed-position video (e.g. case study hero) is always "in" the viewport,
+    // so observe its clipping wrapper instead.
+    const observeTarget = (video) => video.closest('.cs-hero-media') || video;
+    const videoFor = new Map(videos.map(video => [observeTarget(video), video]));
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+            const video = videoFor.get(target);
+            if (isIntersecting) tryPlay(video);
+            else video.pause();
+        });
+    });
+    videoFor.forEach((_, target) => observer.observe(target));
 });
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -262,6 +305,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (heroVideo) {
         const startVideo = () => {
+            if (reduceMotion.matches || !isOnScreen(heroVideo)) return;
             heroVideo.muted = true;
             heroVideo.play().then(() => {
                 heroVideo.style.opacity = '1';

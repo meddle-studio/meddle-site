@@ -25,6 +25,10 @@
         </picture>
         {% else %}
         {% assign cv = item.card_video | default: item.hero_video %}
+        {% unless cv.landscape %}
+        <!-- Placeholder until card video assets are added -->
+        <div class="work-card-placeholder d-flex align-items-center justify-content-center"><span>{{ cv.placeholder | default: "Case study video" }}</span></div>
+        {% else %}
         <picture class="video-poster-image pe-none">
           {% if cv.poster %}<source srcset="{{ cv.poster }}" media="(min-width: 768px)">{% endif %}
           <img src="{{ cv.poster_portrait | default: cv.poster }}" alt="" loading="lazy" decoding="async">
@@ -33,6 +37,7 @@
           <source src="{{ cv.landscape }}" media="(min-width: 768px)" type="video/mp4">
           {% if cv.portrait %}<source src="{{ cv.portrait }}" media="(max-width: 767px)" type="video/mp4">{% endif %}
         </video>
+        {% endunless %}
         {% endif %}
       </div>
     </div>
