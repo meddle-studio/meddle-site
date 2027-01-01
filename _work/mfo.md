@@ -1,6 +1,6 @@
 ---
 layout: case-study
-title: "MFO Nonprofit Accounting rebrand by Meddle"
+title: "Accounting Firm Rebrand Case Study: MFO | Meddle"
 description: "How Meddle helped Mission First Operations (MFO) build a brand that matched the caliber of what they'd already built. Visual identity and website design."
 date: 2026-03-05
 aos: true

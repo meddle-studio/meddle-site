@@ -1,7 +1,7 @@
 ---
 layout: case-study
-title: "PeoplesBank website by Meddle"
-description: "Digital strategy, UX, design system, and website build for PeoplesBank, a mutual savings bank founded in 1885. A case study by Meddle."
+title: "Bank Website Design Case Study: PeoplesBank | Meddle"
+description: "How Meddle designed and built a new website for PeoplesBank, a mutual savings bank founded in 1885. Digital strategy, UX, design system, and build."
 date: 2026-10-21
 aos: true
 lightbox: false

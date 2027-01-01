@@ -1,6 +1,6 @@
 ---
 layout: case-study
-title: "Armor Bands brand by Meddle"
+title: "Armor Bands Brand & Shopify Case Study | Meddle"
 description: "Brand strategy, visual identity, and Shopify build for Armor Bands, the performance lifestyle brand of ostomy care. See how Meddle reframed the category."
 date: 2026-05-26
 aos: true
