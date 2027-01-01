@@ -117,7 +117,7 @@ chapters:
     id: "the-website"
     heading: "A brand built to&nbsp;work."
     intro: |
-      The design system takes PeopleBank's refreshed brand identity and makes it work on screen through 62 reusable components and 17 page templates. Product illustrations, responsive layouts and selective motion bring out the brand's personality. Complex mobile interactions were simplified with low-bandwidth performance and ease of reading in&nbsp;mind.
+      The design system takes PeoplesBank's refreshed brand identity and makes it work on screen through 62 reusable components and 17 page templates. Product illustrations, responsive layouts and selective motion bring out the brand's personality. Complex mobile interactions were simplified with low-bandwidth performance and ease of reading in&nbsp;mind.
 
       Behind the interface, a visual editor and structured content let the bank manage products, people, rates and shared information without rebuilding anything by hand. Officers, FAQs, locations, and products each live in one place and can be queried and printed wherever they're needed. Lead forms from the bank’s CRM paste straight in and render in the site's own design instead of the vendor's default&nbsp;styling.
     images:
